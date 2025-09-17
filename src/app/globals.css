@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: #ffffff;
+  --color-background-dark: #090d1f;
+
+  --color-foreground: #1a1a1a;
+  --color-foreground-dark: #ffffff;
+
+  --color-text: #667085;
+  --color-text-dark: #c0c5d0;
+
+  --color-c-purple: #6941c6;
+  --color-c-cyan: #026aa2;
+  --color-c-green: #027a48;
+  --color-c-crimson: #c11574;
+  --color-c-orange: #c4320a;
+
+  --font-inter: var(--font-inter);
+  --wrapper-px: 1.25rem;
+  --header-py: 1.25rem;
+
+  --wrapper-px-md: 6.25rem;
+  --header-py-md: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-500;
+  }
+}
