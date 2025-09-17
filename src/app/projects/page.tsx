@@ -9,6 +9,9 @@ export default function Projects() {
       </section>
 
       <section>
+        <h3 className="text-foreground dark:text-foreground-dark my-5 text-2xl font-semibold">
+          Projects List
+        </h3>
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]">
           <Post
             title="UX review presentations"
