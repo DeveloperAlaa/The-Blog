@@ -1,5 +1,11 @@
+import Banner from "@/components/Banner";
+
 export default function Projects() {
   return (
-    <div>Projects</div>
-  )
+    <>
+      <section>
+        <Banner title="Projects" />
+      </section>
+    </>
+  );
 }

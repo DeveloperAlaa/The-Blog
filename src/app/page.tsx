@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Post from "../components/Post";
 import Pagination from "../components/Pagination";
+import Banner from "@/components/Banner";
 
 export const metadata: Metadata = {
   title: "",
@@ -11,9 +12,7 @@ export default function Home() {
   return (
     <>
       <section>
-        <h2 className="text-foreground dark:text-foreground-dark border-text my-10 w-full border-y text-center text-[14vw] font-bold">
-          THE BLOG
-        </h2>
+        <Banner title="THE BLOG" />
       </section>
 
       <section className="mb-15">
