@@ -1,6 +1,11 @@
 import Post from "@/components/Post";
+import jsonPosts from "@/json/posts.json";
+import { PostType } from "@/types";
 
 export default function Newsletter() {
+  const posts: PostType[] = jsonPosts;
+  const latestPosts = [...posts].reverse();
+
   return (
     <>
       <section className="mx-auto max-w-[600px] py-5 text-center">
@@ -41,17 +46,17 @@ export default function Newsletter() {
         </h3>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
-          {Array.from("111").map((_, index) => {
-            return (
+          {latestPosts.map((post, index) => {
+            return index <= 2 ? (
               <Post
-                key={index}
-                title="UX review presentations"
-                content="A grid system is a design tool used to arrange content on a webpage."
-                imageUrl={`/assets/mountains.png`}
-                date={new Date("Sunday , 1 Jan 2023")}
-                tags={["Design", "Research", "Presentation"]}
+                title={post.title}
+                content={post.content}
+                date={new Date(post.date)}
+                imageUrl={post.imageUrl}
+                tags={post.tags}
+                key={post.id}
               />
-            );
+            ) : null;
           })}
         </div>
       </section>

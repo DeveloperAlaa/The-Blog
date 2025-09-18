@@ -3,12 +3,17 @@ import Post from "../components/Post";
 import Pagination from "../components/Pagination";
 import Banner from "@/components/Banner";
 
+import jsonPosts from "@/json/posts.json";
+import { PostType } from "@/types";
+
 export const metadata: Metadata = {
   title: "",
   description: "",
 };
 
 export default function Home() {
+  const posts: PostType[] = jsonPosts;
+  const latestPosts = [...posts].reverse();
   return (
     <>
       <section>
@@ -22,37 +27,38 @@ export default function Home() {
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-2 xl:grid-rows-3">
           <div className="lg:col-span-2 xl:col-span-1 xl:row-span-2">
             <Post
-              title="UX review presentations"
-              content="A grid system is a design tool used to arrange content on a webpage."
-              imageUrl={`/assets/mountains.png`}
-              date={new Date("Sunday , 1 Jan 2023")}
-              tags={["Design", "Research", "Presentation"]}
+              title={latestPosts[0].title}
+              content={latestPosts[0].content}
+              date={new Date(latestPosts[0].date)}
+              imageUrl={latestPosts[0].imageUrl}
+              tags={latestPosts[0].tags}
+              key={latestPosts[0].id}
             />
           </div>
           <Post
-            title="UX review presentations"
-            content="A grid system is a design tool used to arrange content on a webpage."
-            imageUrl={`/assets/mountains.png`}
-            date={new Date("Sunday , 1 Jan 2023")}
-            tags={["Design", "Research", "Presentation"]}
-            layout="horizontal"
+            title={latestPosts[1].title}
+            content={latestPosts[1].content}
+            date={new Date(latestPosts[1].date)}
+            imageUrl={latestPosts[1].imageUrl}
+            tags={latestPosts[1].tags}
+            key={latestPosts[1].id}
           />
           <Post
-            title="UX review presentations"
-            content="A grid system is a design tool used to arrange content on a webpage."
-            imageUrl={`/assets/mountains.png`}
-            date={new Date("Sunday , 1 Jan 2023")}
-            tags={["Design", "Research", "Presentation"]}
-            layout="horizontal"
+            title={latestPosts[2].title}
+            content={latestPosts[2].content}
+            date={new Date(latestPosts[2].date)}
+            imageUrl={latestPosts[2].imageUrl}
+            tags={latestPosts[2].tags}
+            key={latestPosts[2].id}
           />
           <div className="lg:col-span-2">
             <Post
-              title="UX review presentations"
-              content="A grid system is a design tool used to arrange content on a webpage. It is a series of vertical and horizontal lines that create a matrix of intersecting points, which can be used to align and organize page elements. Grid systems are used to create a consistent look and feel across a website, and can help to make the layout more visually appealing and easier to navigate."
-              imageUrl={`/assets/mountains.png`}
-              date={new Date("Sunday , 1 Jan 2023")}
-              tags={["Design", "Research", "Presentation"]}
-              layout="horizontal"
+              title={latestPosts[3].title}
+              content={latestPosts[3].content}
+              date={new Date(latestPosts[3].date)}
+              imageUrl={latestPosts[3].imageUrl}
+              tags={latestPosts[3].tags}
+              key={latestPosts[3].id}
             />
           </div>
         </div>
@@ -64,15 +70,15 @@ export default function Home() {
         </h3>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
-          {Array.from("1111111").map((_, index) => {
+          {posts.map((post) => {
             return (
               <Post
-                key={index}
-                title="UX review presentations"
-                content="A grid system is a design tool used to arrange content on a webpage."
-                imageUrl={`/assets/mountains.png`}
-                date={new Date("Sunday , 1 Jan 2023")}
-                tags={["Design", "Research", "Presentation"]}
+                title={post.title}
+                content={post.content}
+                date={new Date(post.date)}
+                imageUrl={post.imageUrl}
+                tags={post.tags}
+                key={post.id}
               />
             );
           })}
