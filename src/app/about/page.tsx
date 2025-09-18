@@ -79,7 +79,7 @@ export default function About() {
         </ul>
       </section>
 
-      <section>
+      <section className="mb-15">
         <h3 className="text-foreground dark:text-foreground-dark my-5 text-xl font-semibold">
           Education:
         </h3>
