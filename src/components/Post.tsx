@@ -1,36 +1,42 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MdArrowOutward } from "react-icons/md";
 
 type Props = {
+  id: number;
   date: Date;
   title: string;
   content: string;
   imageUrl: string;
   tags: string[];
   layout?: "horizontal" | "vertical";
+  imageHeight?: string;
 };
 
 export default function Post({
+  id,
   date,
   title,
   content,
   imageUrl,
   tags,
   layout = "vertical",
+  imageHeight,
 }: Props) {
   const isHorizontal = layout === "horizontal";
 
   return (
     <article
-      className={`flex gap-6 ${
+      className={`flex h-full gap-6 ${
         isHorizontal ? "flex-col lg:flex-row" : "flex-col"
       }`}
     >
       {/* Image Section */}
       <div
         className={`relative max-h-[300px] ${
-          isHorizontal ? "w-full lg:aspect-4/1 xl:w-1/2" : "w-full"
-        } aspect-video overflow-hidden`}
+          isHorizontal ? "w-full lg:aspect-4/1  xl:w-1/2" : null
+        } aspect-video w-full overflow-hidden`}
+        style={{ maxHeight: imageHeight }}
       >
         <Image
           src={imageUrl}
@@ -45,10 +51,14 @@ export default function Post({
       <div className={`space-y-4 ${isHorizontal ? "w-[70%]" : ""}`}>
         <p className="text-c-purple text-sm">{date.toDateString()}</p>
 
-        <h4 className="text-foreground dark:text-foreground-dark flex items-center justify-between text-xl font-semibold">
-          {title}
-          <MdArrowOutward />
-        </h4>
+        <Link href={`/posts/${id}`} className="block">
+          <h4 className="text-foreground dark:text-foreground-dark flex items-center justify-between text-xl font-semibold">
+            <span>{title}</span>
+            <span>
+              <MdArrowOutward />
+            </span>
+          </h4>
+        </Link>
 
         <p className="text-text dark:text-text-dark text-sm">{content}</p>
 

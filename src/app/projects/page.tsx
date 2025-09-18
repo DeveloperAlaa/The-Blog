@@ -21,6 +21,7 @@ export default function Projects() {
         </h3>
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:grid-rows-[auto_1fr_auto]">
           <Post
+            id={posts[projectIndex].id}
             title={posts[projectIndex].title}
             content={posts[projectIndex].content}
             date={new Date(posts[projectIndex].date)}
@@ -29,6 +30,7 @@ export default function Projects() {
             key={posts[projectIndex].id}
           />
           <Post
+            id={posts[projectIndex + 1].id}
             title={posts[projectIndex + 1].title}
             content={posts[projectIndex + 1].content}
             date={new Date(posts[projectIndex + 1].date)}
@@ -38,15 +40,18 @@ export default function Projects() {
           />
           <div className="lg:col-span-2">
             <Post
+              id={posts[projectIndex + 2].id}
               title={posts[projectIndex + 2].title}
-            content={posts[projectIndex + 2].content}
-            date={new Date(posts[projectIndex + 2].date)}
-            imageUrl={posts[projectIndex + 2].imageUrl}
-            tags={posts[projectIndex + 2].tags}
-            key={posts[projectIndex + 2].id}
+              content={posts[projectIndex + 2].content}
+              date={new Date(posts[projectIndex + 2].date)}
+              imageUrl={posts[projectIndex + 2].imageUrl}
+              tags={posts[projectIndex + 2].tags}
+              key={posts[projectIndex + 2].id}
+              imageHeight="550px"
             />
           </div>
           <Post
+            id={posts[projectIndex + 3].id}
             title={posts[projectIndex + 3].title}
             content={posts[projectIndex + 3].content}
             date={new Date(posts[projectIndex + 3].date)}
@@ -55,6 +60,7 @@ export default function Projects() {
             key={posts[projectIndex + 3].id}
           />
           <Post
+            id={posts[projectIndex + 4].id}
             title={posts[projectIndex + 4].title}
             content={posts[projectIndex + 4].content}
             date={new Date(posts[projectIndex + 4].date)}

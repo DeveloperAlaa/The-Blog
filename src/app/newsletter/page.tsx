@@ -49,6 +49,7 @@ export default function Newsletter() {
           {latestPosts.map((post, index) => {
             return index <= 2 ? (
               <Post
+                id={post.id}
                 title={post.title}
                 content={post.content}
                 date={new Date(post.date)}

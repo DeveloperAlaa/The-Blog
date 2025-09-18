@@ -27,6 +27,7 @@ export default async function PostDetails({ params }: Props) {
             {latestPosts.map((post, index) => {
               return index <= 4 ? (
                 <Post
+                  id={post.id}
                   title={post.title}
                   content={post.content}
                   date={new Date(post.date)}
@@ -40,7 +41,9 @@ export default async function PostDetails({ params }: Props) {
         </aside>
         <div className="lg:w-full">
           <section className="space-y-3">
-            <p className="text-c-purple">{mainPost.date}</p>
+            <p className="text-c-purple">
+              {new Date(mainPost.date).toDateString()}
+            </p>
             <h2 className="text-foreground dark:text-foreground-dark text-2xl font-semibold">
               {mainPost.title}
             </h2>
