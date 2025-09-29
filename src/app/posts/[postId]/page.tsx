@@ -3,7 +3,6 @@ import { PostType } from "@/types";
 import jsonPosts from "@/json/posts.json";
 import Post from "@/components/Post";
 import Image from "next/image";
-import Head from "next/head";
 import { Metadata } from "next";
 
 type Props = {
