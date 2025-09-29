@@ -1,5 +1,11 @@
 import Banner from "@/components/Banner";
+import { Metadata } from "next";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "The Blog | About",
+  description: "The about page that contain the author personal and professional details.",
+};
 
 export default function About() {
   const skills = [

@@ -7,8 +7,8 @@ import jsonPosts from "@/json/posts.json";
 import { PostType } from "@/types";
 
 export const metadata: Metadata = {
-  title: "",
-  description: "",
+  title: "The Blog | Blog",
+  description: "The main blog page that contain all blog posts.",
 };
 
 export default function Home() {

@@ -3,6 +3,13 @@ import Post from "@/components/Post";
 
 import jsonPosts from "@/json/posts.json";
 import { PostType } from "@/types";
+import { Metadata } from "next";
+
+
+export const metadata: Metadata = {
+  title: "The Blog | Projects",
+  description: "The projects page that contain latest projects.",
+};
 
 export default function Projects() {
   const posts: PostType[] = jsonPosts;

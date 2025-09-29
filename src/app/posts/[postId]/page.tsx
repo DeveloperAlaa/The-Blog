@@ -3,9 +3,16 @@ import { PostType } from "@/types";
 import jsonPosts from "@/json/posts.json";
 import Post from "@/components/Post";
 import Image from "next/image";
+import Head from "next/head";
+import { Metadata } from "next";
 
 type Props = {
   params: Promise<{ postId: string }>;
+};
+
+export const metadata: Metadata = {
+  title: "The Blog | Post Details",
+  description: "This page contains details about a single post.",
 };
 
 export default async function PostDetails({ params }: Props) {
@@ -18,6 +25,7 @@ export default async function PostDetails({ params }: Props) {
 
   return (
     <>
+  
       <div className="mt-10 flex flex-col-reverse gap-7 lg:flex-row">
         <aside className="lg:w-[35%]">
           <h2 className="text-foreground dark:text-foreground-dark mb-5 text-xl font-semibold">

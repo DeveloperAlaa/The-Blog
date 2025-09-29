@@ -1,6 +1,12 @@
 import Post from "@/components/Post";
 import jsonPosts from "@/json/posts.json";
 import { PostType } from "@/types";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "The Blog | Newsletter",
+  description: "The newsletter page that newsletter form to subscribe to the blog post.",
+};
 
 export default function Newsletter() {
   const posts: PostType[] = jsonPosts;
