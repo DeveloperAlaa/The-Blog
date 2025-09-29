@@ -94,7 +94,7 @@ export default function Home() {
       </section>
 
       <section>
-        <Pagination />
+        <Pagination pages={posts.length / 5} />
       </section>
     </>
   );
