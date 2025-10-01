@@ -113,16 +113,16 @@ export default function Header() {
       >
         {/* <HamburgerButton isOpend={isOpened} handleState={handleToggle} />   */}
         <ul className="text-text dark:text-text-dark flex flex-col items-center gap-10">
-          <li>
+          <li onClick={() => setIsOpened(false)}>
             <Link href="/">Blog</Link>
           </li>
           <li>
             <Link href="/projects">Projects</Link>
           </li>
-          <li>
+          <li onClick={() => setIsOpened(false)}>
             <Link href="/about">About</Link>
           </li>
-          <li>
+          <li onClick={() => setIsOpened(false)}>
             <Link href="/newsletter">Newsletter</Link>
           </li>
           <li>
