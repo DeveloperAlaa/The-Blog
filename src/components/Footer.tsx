@@ -5,7 +5,7 @@ export default function Footer() {
       <ul className="flex gap-4 flex-col md:flex-row">
 
         {links.map((link) => {
-          return <li key={link} className="capitalize underline cursor-pointer">{link}</li>;
+          return <li key={link} className="capitalize hover:underline cursor-pointer">{link}</li>;
         })}
         <li>© 2025</li>
       </ul>
